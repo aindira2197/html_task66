@@ -1,0 +1,48 @@
+<html>
+<head>
+    <title>Offline-ready Sahifa</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#">Bosh sahifa</a></li>
+                <li><a href="#">Haqida</a></li>
+                <li><a href="#">Kontakt</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h1>Xush kelibsiz!</h1>
+            <p>Ushbu sahifa offline rejimda ishlaydi.</p>
+        </section>
+        <section>
+            <h2>Ma'lumot</h2>
+            <p>Agar siz internetga ulanmagan bo'lsangiz, bu sahifa hali ham ishlaydi.</p>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
+<div id="offline-message" style="display: none;">
+    <p>Siz hozir offline rejimdasiz.</p>
+</div>
+<script>
+    if (!navigator.onLine) {
+        document.getElementById("offline-message").style.display = "block";
+    }
+</script>
+<script>
+    window.addEventListener("online", function() {
+        document.getElementById("offline-message").style.display = "none";
+    });
+</script>
+<script>
+    window.addEventListener("offline", function() {
+        document.getElementById("offline-message").style.display = "block";
+    });
+</script>
